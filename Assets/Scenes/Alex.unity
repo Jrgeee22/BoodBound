@@ -8966,12 +8966,12 @@ RectTransform:
   - {fileID: 1542675482}
   - {fileID: 964454140}
   - {fileID: 22366815}
+  - {fileID: 1329809212}
   - {fileID: 701130232}
   - {fileID: 1345452983}
   - {fileID: 954515459}
   - {fileID: 1058755048}
   - {fileID: 879020571}
-  - {fileID: 1329809212}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
