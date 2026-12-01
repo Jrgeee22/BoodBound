@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '50
+  m_text: '
 
 '
   m_isRightToLeft: 0
@@ -3918,6 +3918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SC_PauseMenu
   panelPausa: {fileID: 373401836}
+  panelSettings: {fileID: 202412050}
   accionPausa: {fileID: -7143228661802410602, guid: 81135b954af15af469eb7653bf39effe, type: 3}
 --- !u!4 &1518178076
 Transform:
@@ -4163,7 +4164,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1626792118
 RectTransform:
   m_ObjectHideFlags: 0
