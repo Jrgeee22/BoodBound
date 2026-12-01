@@ -445,6 +445,50 @@ Transform:
   - {fileID: 1782694295}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990660990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990660992}
+  - component: {fileID: 990660991}
+  m_Layer: 0
+  m_Name: -- GameManager --
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &990660991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990660990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d36039110590a7241bb04f6627bf30c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SC_MainMenu
+--- !u!4 &990660992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990660990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1165419401
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,10 +813,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 576176990}
   - {fileID: 1165419402}
   - {fileID: 6448993960534020573}
   - {fileID: 1522506409}
-  - {fileID: 576176990}
   m_Father: {fileID: 1300335024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -911,6 +955,34 @@ PrefabInstance:
     - target: {fileID: 814671936234308991, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 990660991}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SALIR
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SC_MainMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6845667165069365278, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
       propertyPath: m_Name
@@ -1116,6 +1188,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 990660991}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: JUGAR
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SC_MainMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097236992943361372, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6845667165069365278, guid: da7577185db6d6b4e958866eb9de2cd4, type: 3}
       propertyPath: m_Name
       value: PlayButton
@@ -1138,3 +1238,4 @@ SceneRoots:
   - {fileID: 183609403}
   - {fileID: 979549242}
   - {fileID: 1173451150}
+  - {fileID: 990660992}
