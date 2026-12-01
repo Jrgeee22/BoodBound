@@ -19,9 +19,18 @@ public class SC_Settings : MonoBehaviour
         float volumen = PlayerPrefs.GetFloat("MusicVolume", 1f);
 
         musicSlider.SetValueWithoutNotify(volumen);
-        CambiarVolumen(volumen);
 
-        panelSettings.SetActive(false);
+        musicSlider.onValueChanged.AddListener(CambiarVolumen);
+
+        CambiarVolumen(volumen);
+    }
+
+    private void OnDestroy()
+    {
+        if (musicSlider != null)
+        {
+            musicSlider.onValueChanged.RemoveListener(CambiarVolumen);
+        }
     }
 
     public void AbrirSettings()
@@ -40,11 +49,22 @@ public class SC_Settings : MonoBehaviour
 
     public void CambiarVolumen(float volumen)
     {
-        musicSource.volume = volumen;
+        if (musicSource != null)
+        {
+            musicSource.volume = volumen;
+        }
 
-        volumeText.text =
-            Mathf.RoundToInt(volumen * 100) + "%";
+        if (volumeText != null)
+        {
+            volumeText.text = Mathf.RoundToInt(volumen * 100f) + "%";
+        }
+        else
+        {
+            Debug.LogWarning("Volume Text no asignado");
+        }
 
         PlayerPrefs.SetFloat("MusicVolume", volumen);
+
+        Debug.Log("Volumen: " + volumen);
     }
 }

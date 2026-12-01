@@ -2,29 +2,65 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Toggle))]
 public class SC_MusicToggle : MonoBehaviour
 {
-    public AudioSource musicSource;
-    public Image buttonIcon;
-    public Sprite musicOn;
-    public Sprite musicOff;
+    private Toggle musicToggle;
 
-    void Start()
+    private void Awake()
     {
-        UpdateIcon();
+        musicToggle = GetComponent<Toggle>();
     }
 
-    public void ToggleMusic()
+    private void OnEnable()
     {
-        musicSource.mute = !musicSource.mute;
-        UpdateIcon();
+        musicToggle.onValueChanged.AddListener(ToggleMusic);
+        ActualizarToggle();
+    }
+
+    private void Start()
+    {
+        ActualizarToggle();
+    }
+
+    private void OnDisable()
+    {
+        musicToggle.onValueChanged.RemoveListener(ToggleMusic);
+    }
+
+    private void ActualizarToggle()
+    {
+        if (SC_GameManager.Instance == null) return;
+
+        AudioSource musicSource =
+            SC_GameManager.Instance.MusicSource;
+
+        if (musicSource != null)
+        {
+            musicToggle.SetIsOnWithoutNotify(musicSource.mute);
+        }
+    }
+
+    public void ToggleMusic(bool silenciado)
+    {
+        if (SC_GameManager.Instance == null)
+        {
+            Debug.LogError("GameManager no encontrado");
+            return;
+        }
+
+        AudioSource musicSource =
+            SC_GameManager.Instance.MusicSource;
+
+        if (musicSource == null)
+        {
+            Debug.LogError("AudioSource no asignado");
+            return;
+        }
+
+        musicSource.mute = silenciado;
+
+        Debug.Log("AudioSource: " + musicSource.gameObject.name);
         Debug.Log("Musica silenciada: " + musicSource.mute);
-
-    }
-
-    void UpdateIcon()
-    {
-        buttonIcon.sprite = musicSource.mute
-            ? musicOff : musicOn;
     }
 }

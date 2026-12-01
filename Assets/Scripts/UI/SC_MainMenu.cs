@@ -1,31 +1,28 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SC_MainMenu: MonoBehaviour
+public class SC_MainMenu : MonoBehaviour
 {
+    private void Start()
+    {
+        Time.timeScale = 1f;
 
-    void Start()
-    {
-        Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
-    public void JUGAR()
+
+    public void Play()
     {
+        Debug.Log("Boton Play pulsado");
+
+        Time.timeScale = 1f;
+
         SceneManager.LoadScene("Claudia_Shooter");
     }
 
-    public void OPCIONES()
-    {
-
-    }
-
-    public void SALIR()
+    public void Exit()
     {
         Application.Quit();
-    }
-
-    public void VOLVERMENU()
-    {
-        SceneManager.LoadScene("Main_Menu");
     }
 }

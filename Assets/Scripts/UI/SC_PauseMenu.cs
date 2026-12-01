@@ -14,11 +14,6 @@ public class SC_PauseMenu : MonoBehaviour
 
     public static bool EstaPausado { get; private set; } = false;
 
-    private void Start()
-    {
-        Reanudar();
-    }
-
     private void OnEnable()
     {
         if (accionPausa != null)
@@ -44,13 +39,16 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void TogglePausa()
     {
-        if (panelSettings.activeSelf)
+        if (SC_GameManager.Instance.EnMenuPrincipal)
         {
-            CerrarSettings();
             return;
         }
 
-        if (EstaPausado)
+        if (panelSettings.activeSelf)
+        {
+            CerrarSettings();
+        }
+        else if (EstaPausado)
         {
             Reanudar();
         }
@@ -75,21 +73,24 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void Reanudar()
     {
+        ResetearPausa();
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    public void ResetearPausa()
+    {
         EstaPausado = false;
 
         panelPausa.SetActive(false);
         panelSettings.SetActive(false);
 
         Time.timeScale = 1f;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     public void AbrirSettings()
     {
-        if (!EstaPausado) return;
-
         panelPausa.SetActive(false);
         panelSettings.SetActive(true);
     }
@@ -104,7 +105,7 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void Reiniciar()
     {
-        Reanudar();
+        ResetearPausa();
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name
@@ -113,14 +114,15 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void MainMenu()
     {
+        ResetearPausa();
+
         Time.timeScale = 1f;
-        EstaPausado = false;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene("MenuPrincipal");
+        SceneManager.LoadScene("MainMenu");
     }
 }
