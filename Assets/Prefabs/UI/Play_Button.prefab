@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 635455736171537955}
   - component: {fileID: 5368710311224383988}
   m_Layer: 5
-  m_Name: Button_red
+  m_Name: Play_Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
