@@ -1,14 +1,23 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class SC_PauseMenu : MonoBehaviour
 {
+    [Header("Paneles")]
     [SerializeField] private GameObject panelPausa;
+    [SerializeField] private GameObject panelSettings;
+
+    [Header("Input System")]
     [SerializeField] private InputActionReference accionPausa;
-    [SerializeField] private InputActionReference sprint;
 
     public static bool EstaPausado { get; private set; } = false;
+
+    private void Start()
+    {
+        Reanudar();
+    }
 
     private void OnEnable()
     {
@@ -35,6 +44,12 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void TogglePausa()
     {
+        if (panelSettings.activeSelf)
+        {
+            CerrarSettings();
+            return;
+        }
+
         if (EstaPausado)
         {
             Reanudar();
@@ -49,39 +64,63 @@ public class SC_PauseMenu : MonoBehaviour
     {
         EstaPausado = true;
 
-        if (panelPausa != null)
-        {
-            panelPausa.SetActive(true);
-        }
+        panelPausa.SetActive(true);
+        panelSettings.SetActive(false);
 
         Time.timeScale = 0f;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
-        Time.timeScale = 0f;
     }
 
     public void Reanudar()
     {
         EstaPausado = false;
 
-        if (panelPausa != null)
-        {
-            panelPausa.SetActive(false);
-        }
+        panelPausa.SetActive(false);
+        panelSettings.SetActive(false);
 
         Time.timeScale = 1f;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
-        Time.timeScale = 1f;
     }
 
-    public void SalirDelJuego()
+    public void AbrirSettings()
+    {
+        if (!EstaPausado) return;
+
+        panelPausa.SetActive(false);
+        panelSettings.SetActive(true);
+    }
+
+    public void CerrarSettings()
+    {
+        panelSettings.SetActive(false);
+        panelPausa.SetActive(true);
+
+        PlayerPrefs.Save();
+    }
+
+    public void Reiniciar()
+    {
+        Reanudar();
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().name
+        );
+    }
+
+    public void MainMenu()
     {
         Time.timeScale = 1f;
         EstaPausado = false;
-        //Application.Quit(); 
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene("MenuPrincipal");
     }
 }
