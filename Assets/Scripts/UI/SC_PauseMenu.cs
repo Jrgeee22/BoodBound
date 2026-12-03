@@ -178,8 +178,9 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void SalirDelJuego()
     {
-        PlayerPrefs.Save();
-
-        Application.Quit();
+        if (SC_ConfirmationMenu.Instance != null)
+        {
+            SC_ConfirmationMenu.Instance.AbrirConfirmacion();
+        }
     }
 }

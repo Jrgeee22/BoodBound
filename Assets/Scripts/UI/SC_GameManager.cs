@@ -79,7 +79,7 @@ public class SC_GameManager : MonoBehaviour
         // Mostrar la UI global solamente en el juego
         if (canvasGlobal != null)
         {
-            canvasGlobal.SetActive(!esMenuPrincipal);
+            canvasGlobal.SetActive(true);
         }
 
         // Recuperar el Input de pausa

@@ -23,8 +23,13 @@ public class SC_MainMenu : MonoBehaviour
 
     public void Exit()
     {
-        PlayerPrefs.Save();
-
-        Application.Quit();
+        if (SC_ConfirmationMenu.Instance != null)
+        {
+            SC_ConfirmationMenu.Instance.AbrirConfirmacion();
+        }
+        else
+        {
+            Debug.LogError("Confirmation Manager no encontrado");
+        }
     }
 }
