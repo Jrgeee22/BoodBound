@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class SC_MainMenu : MonoBehaviour
 {
+    [SerializeField] private string escenaJuego = "Claudia_Shooter";
+
     private void Start()
     {
         Time.timeScale = 1f;
@@ -14,15 +16,15 @@ public class SC_MainMenu : MonoBehaviour
 
     public void Play()
     {
-        Debug.Log("Boton Play pulsado");
-
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene("Claudia_Shooter");
+        SceneManager.LoadScene(escenaJuego);
     }
 
     public void Exit()
     {
+        PlayerPrefs.Save();
+
         Application.Quit();
     }
 }

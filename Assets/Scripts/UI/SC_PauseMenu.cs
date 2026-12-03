@@ -12,14 +12,17 @@ public class SC_PauseMenu : MonoBehaviour
     [Header("Input System")]
     [SerializeField] private InputActionReference accionPausa;
 
+    [Header("Escenas")]
+    [SerializeField] private string escenaMenuPrincipal = "MainMenu";
+
     public static bool EstaPausado { get; private set; } = false;
 
     private void OnEnable()
     {
         if (accionPausa != null)
         {
-            accionPausa.action.Enable();
             accionPausa.action.performed += AlPulsarPausa;
+            accionPausa.action.Enable();
         }
     }
 
@@ -28,7 +31,14 @@ public class SC_PauseMenu : MonoBehaviour
         if (accionPausa != null)
         {
             accionPausa.action.performed -= AlPulsarPausa;
-            accionPausa.action.Disable();
+        }
+    }
+
+    public void ActivarInputPausa()
+    {
+        if (accionPausa != null)
+        {
+            accionPausa.action.Enable();
         }
     }
 
@@ -37,12 +47,29 @@ public class SC_PauseMenu : MonoBehaviour
         TogglePausa();
     }
 
+    private bool ComprobarPaneles()
+    {
+        if (panelPausa == null || panelSettings == null)
+        {
+            Debug.LogError(
+                "Los paneles de pausa o settings no estan asignados."
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
     public void TogglePausa()
     {
-        if (SC_GameManager.Instance.EnMenuPrincipal)
+        // No permitir pausar desde MainMenu
+        if (SceneManager.GetActiveScene().name == escenaMenuPrincipal)
         {
             return;
         }
+
+        if (!ComprobarPaneles()) return;
 
         if (panelSettings.activeSelf)
         {
@@ -60,12 +87,17 @@ public class SC_PauseMenu : MonoBehaviour
 
     public void Pausar()
     {
+        if (SceneManager.GetActiveScene().name == escenaMenuPrincipal)
+            return;
+
+        if (!ComprobarPaneles()) return;
+
         EstaPausado = true;
+
+        Time.timeScale = 0f;
 
         panelPausa.SetActive(true);
         panelSettings.SetActive(false);
-
-        Time.timeScale = 0f;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -83,20 +115,38 @@ public class SC_PauseMenu : MonoBehaviour
     {
         EstaPausado = false;
 
-        panelPausa.SetActive(false);
-        panelSettings.SetActive(false);
-
         Time.timeScale = 1f;
+
+        if (panelPausa != null)
+        {
+            panelPausa.SetActive(false);
+        }
+
+        if (panelSettings != null)
+        {
+            panelSettings.SetActive(false);
+        }
     }
 
     public void AbrirSettings()
     {
+        if (!ComprobarPaneles()) return;
+        if (!EstaPausado) return;
+
         panelPausa.SetActive(false);
         panelSettings.SetActive(true);
+
+        Time.timeScale = 0f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void CerrarSettings()
     {
+        if (!ComprobarPaneles()) return;
+        if (!EstaPausado) return;
+
         panelSettings.SetActive(false);
         panelPausa.SetActive(true);
 
@@ -107,6 +157,8 @@ public class SC_PauseMenu : MonoBehaviour
     {
         ResetearPausa();
 
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name
         );
@@ -116,13 +168,18 @@ public class SC_PauseMenu : MonoBehaviour
     {
         ResetearPausa();
 
-        Time.timeScale = 1f;
-
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(escenaMenuPrincipal);
+    }
+
+    public void SalirDelJuego()
+    {
+        PlayerPrefs.Save();
+
+        Application.Quit();
     }
 }
